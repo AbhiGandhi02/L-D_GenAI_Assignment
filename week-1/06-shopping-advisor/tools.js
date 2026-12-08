@@ -13,11 +13,12 @@ export const searchProductTool = tool((input) => JSON.stringify(searchProduct(in
 export const filterProductsTool = tool((input) => JSON.stringify(filterProducts(input)), {
   name: "filter_products",
   description:
-    "List OUR STORE's products in one category, optionally by budget and RAM. Includes out-of-stock items, so check inStock.",
+    "List OUR STORE's products in one category, optionally by budget and RAM. Includes out-of-stock items unless inStockOnly is true.",
   schema: z.object({
     category: z.string().min(1).describe("Store category: laptop or accessories"),
     maxPrice: z.number().min(0).optional().describe("Maximum price in INR, inclusive"),
     minRamGB: z.number().min(1).optional().describe("Minimum RAM in GB, for laptops only"),
+    inStockOnly: z.boolean().optional().describe("Set true when recommending something to buy; leave out when listing"),
   }),
 });
 

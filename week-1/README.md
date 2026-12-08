@@ -64,6 +64,7 @@ The `add_expense` tool writes only if the same request authorizes that exact exp
 - `npm test`: offline tests using fake models; no keys needed.
 - `npm run acceptance` (or `npm run acceptance -- 04 05`): runs every acceptance scenario against the real
   APIs and saves responses and tool logs in `evidence/`. This uses API quota.
+- `evidence/`: saved live runs, with an image of each request, response and tool log in `evidence/screenshots/`.
 - `postman_collection.json`: import into Postman to send the same requests by hand.
 
 ## Design notes

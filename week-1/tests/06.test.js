@@ -18,6 +18,7 @@ test("06 product lookup and stock", () => {
 test("06 filters by category, inclusive price and RAM", () => {
   assert.deepEqual(names(filterProducts({ category: "Laptops", maxPrice: 60000 })), ["Lenovo IdeaPad", "ASUS Vivobook", "Dell Inspiron"]);
   assert.deepEqual(names(filterProducts({ category: "laptop", maxPrice: 60000, minRamGB: 16 })), ["ASUS Vivobook", "Dell Inspiron"]);
+  assert.deepEqual(names(filterProducts({ category: "laptop", maxPrice: 60000, minRamGB: 16, inStockOnly: true })), ["ASUS Vivobook"]);
   assert.equal(filterProducts({ category: "accessory" }).count, 2);
   assert.equal(filterProducts({ category: "accessories", minRamGB: 8 }).count, 0);
   assert.equal(filterProducts({ category: "laptop", minRamGB: 64 }).count, 0);

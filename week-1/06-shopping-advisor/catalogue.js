@@ -34,11 +34,12 @@ export function checkStock(productName) {
     : notFound(productName);
 }
 
-export function filterProducts({ category, maxPrice = Infinity, minRamGB }) {
+export function filterProducts({ category, maxPrice = Infinity, minRamGB, inStockOnly = false }) {
   const matches = products.filter(
     (product) =>
       singular(product.category) === singular(category) &&
       product.price <= maxPrice &&
+      (!inStockOnly || product.stock > 0) &&
       (minRamGB === undefined || (parseRamGB(product.ram) ?? -1) >= minRamGB),
   );
   return {
