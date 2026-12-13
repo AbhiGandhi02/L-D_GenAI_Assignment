@@ -1,0 +1,37 @@
+{
+  "name": "ld-genai-week-2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Engineering Week 2: three MERN + Gemini apps",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "server:01": "node 01-study-pilot/server/index.js",
+    "server:02": "node 02-interview-prep/server/index.js",
+    "server:03": "node 03-project-reviewer/server/index.js",
+    "client:01": "vite 01-study-pilot/client",
+    "client:02": "vite 02-interview-prep/client",
+    "client:03": "vite 03-project-reviewer/client",
+    "build": "vite build 01-study-pilot/client && vite build 02-interview-prep/client && vite build 03-project-reviewer/client",
+    "test": "node --test --test-concurrency=1 \"tests/*.test.js\"",
+    "acceptance": "node scripts/run-acceptance.js"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.4",
+    "@langchain/google": "^0.2.20",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "langchain": "^1.6.11",
+    "mongoose": "^9.13.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "mongodb-memory-server": "^12.0.0",
+    "vite": "^8.4.2"
+  }
+}
